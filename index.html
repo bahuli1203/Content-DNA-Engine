@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Content DNA Engine — AI Brand Intelligence</title>
+  <meta name="description"
+    content="Analyze your brand's writing DNA, generate perfectly consistent content, and check brand alignment — all in one powerful tool." />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+
+  <!-- ─── Loading Overlay ─── -->
+  <div class="loading-overlay" id="loadingOverlay">
+    <div class="dna-spinner">
+      <span class="dna-icon">🧬</span>
+    </div>
+    <div class="loading-text" id="loadingTitle">Analyzing Brand DNA…</div>
+    <div class="loading-steps" id="loadingSteps"></div>
+  </div>
+
+  <!-- ─── Toast ─── -->
+  <div class="toast" id="toast">
+    <span id="toastIcon">✅</span>
+    <span id="toastMsg">Copied!</span>
+  </div>
+
+  <!-- ─── HERO SECTION (full screen) ─── -->
+  <section class="hero-section" id="hero">
+
+    <!-- Blob background -->
+    <div class="hero-blob hero-blob-1"></div>
+    <div class="hero-blob hero-blob-2"></div>
+    <div class="hero-blob hero-blob-3"></div>
+
+    <!-- Glassmorphism Navbar -->
+    <header class="hero-nav">
+      <div class="hero-nav-inner">
+        <div class="logo">
+          <div class="logo-icon">🧬</div>
+          <span class="logo-text">Content DNA Engine</span>
+        </div>
+        <nav class="hero-nav-links">
+          <a onclick="scrollToSection('upload')" id="nav-upload" class="active">📂 Upload</a>
+          <a onclick="scrollToSection('dashboard')" id="nav-dashboard">🧬 Dashboard</a>
+          <a onclick="scrollToSection('generator')" id="nav-generator">✨ Generator</a>
+          <a onclick="scrollToSection('checker')" id="nav-checker">🚨 Checker</a>
+        </nav>
+        <button class="btn btn-primary hero-nav-cta" onclick="scrollToSection('upload')">Get Started →</button>
+      </div>
+    </header>
+
+    <!-- Hero Content -->
+    <div class="hero-body">
+
+      <!-- LEFT: Text content -->
+      <div class="hero-left">
+        <div class="hero-badge anim-fadein-1">🧬 Powered by Brand Intelligence AI</div>
+
+        <h1 class="hero-headline anim-fadein-2">
+          Decode Your Brand's<br />
+          <span class="hero-gradient-text">Content DNA</span>
+        </h1>
+
+        <p class="hero-sub anim-fadein-3">
+          Train AI on your writing style and generate perfectly consistent content across every platform. Never sound
+          off-brand again.
+        </p>
+
+        <div class="hero-actions anim-fadein-4">
+          <button class="btn btn-primary btn-hero" onclick="scrollToSection('upload')">
+            <span class="btn-glow"></span>
+            🧬 Analyze Brand DNA
+          </button>
+          <button class="btn btn-glass" onclick="loadDemo()">
+            ⚡ Try Demo
+          </button>
+        </div>
+
+        <!-- Trust row -->
+        <div class="hero-trust anim-fadein-5">
+          <div class="trust-item">✅ <span>No signup needed</span></div>
+          <div class="trust-item">✅ <span>Instant results</span></div>
+          <div class="trust-item">✅ <span>100% private</span></div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Animated Visual -->
+      <div class="hero-right anim-fadein-2">
+
+        <!-- DNA Canvas -->
+        <canvas id="dnaCanvas" class="dna-canvas"></canvas>
+
+        <!-- Floating analytics cards -->
+        <div class="float-card float-card-tone anim-float-1">
+          <div class="fc-label">🎯 Tone Profile</div>
+          <div class="fc-value">Semi-Casual</div>
+          <div class="fc-bar">
+            <div class="fc-bar-fill" style="width:42%"></div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-keywords anim-float-2">
+          <div class="fc-label">🔑 Top Keywords</div>
+          <div class="fc-tags">
+            <span class="fc-tag">growth</span>
+            <span class="fc-tag">community</span>
+            <span class="fc-tag">brand</span>
+          </div>
+        </div>
+
+        <div class="float-card float-card-emoji anim-float-3">
+          <div class="fc-row">
+            <span class="fc-big">😊</span>
+            <div>
+              <div class="fc-label">Emoji Usage</div>
+              <div class="fc-value">3.2<span class="fc-unit">/100w</span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-card float-card-match anim-float-2">
+          <div class="fc-label">🧬 Brand Match</div>
+          <div class="fc-score-row">
+            <div class="fc-score-num">87<span class="fc-unit">%</span></div>
+            <div class="fc-score-badge">Strong</div>
+          </div>
+        </div>
+
+        <!-- Floating tag pills -->
+        <div class="float-tag ft-tone anim-float-3">Tone</div>
+        <div class="float-tag ft-style anim-float-1">Style</div>
+        <div class="float-tag ft-kw anim-float-2">Keywords</div>
+        <div class="float-tag ft-consist anim-float-3">Consistency</div>
+        <div class="float-tag ft-voice anim-float-1">Voice</div>
+
+      </div>
+    </div>
+
+
+
+  </section>
+
+  <!-- Sticky header shown after hero -->
+  <header class="sticky-header" id="stickyHeader">
+    <div class="container">
+      <div class="header-inner">
+        <div class="logo">
+          <div class="logo-icon">🧬</div>
+          <span class="logo-text">Content DNA Engine</span>
+        </div>
+        <nav>
+          <a onclick="scrollToSection('upload')" id="snav-upload">📂 Upload</a>
+          <a onclick="scrollToSection('dashboard')" id="snav-dashboard">🧬 Dashboard</a>
+          <a onclick="scrollToSection('generator')" id="snav-generator">✨ Generator</a>
+          <a onclick="scrollToSection('checker')" id="snav-checker">🚨 Checker</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 1 — CONTENT INPUT
+  ══════════════════════════════════════════ -->
+  <div class="container" id="upload">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">📂</div>
+        <div>
+          <div class="section-title">Content Input</div>
+          <div class="section-sub">Paste 3–5 samples of your brand's existing content</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="form-group">
+          <label for="contentInput">Your Brand Content Samples</label>
+          <textarea id="contentInput" rows="12" placeholder="Paste multiple pieces of your brand content here. The more samples you provide, the more accurate your Brand DNA profile will be.
+
+Example: Blog posts, social captions, email newsletters, website copy…
+
+Tip: Include at least 3 different content pieces for the best results."></textarea>
+          <div class="char-counter"><span id="charCount">0</span> characters</div>
+        </div>
+
+        <div class="btn-group">
+          <button class="btn btn-primary" id="analyzeBtn" onclick="analyzeBrandDNA()">
+            🧬 Analyze Brand DNA
+          </button>
+          <button class="btn btn-secondary" onclick="loadDemo()">
+            ⚡ Load Demo Content
+          </button>
+          <button class="btn btn-outline" onclick="clearContent()">
+            🗑️ Clear
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 2 — DNA DASHBOARD
+  ══════════════════════════════════════════ -->
+  <div class="container" id="dashboard">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🧬</div>
+        <div>
+          <div class="section-title">Brand DNA Dashboard</div>
+          <div class="section-sub">Your brand's unique style fingerprint</div>
+        </div>
+      </div>
+
+      <!-- Stat Cards -->
+      <div class="card-grid" style="margin-bottom:20px">
+        <div class="stat-card blue">
+          <div class="stat-emoji">🎯</div>
+          <div class="stat-label">Tone Profile</div>
+          <div class="stat-value" id="stat-tone" style="font-size:1.3rem;margin-top:6px">—</div>
+          <div class="stat-desc" id="stat-tone-desc">—</div>
+        </div>
+        <div class="stat-card purple">
+          <div class="stat-emoji">📏</div>
+          <div class="stat-label">Avg Sentence</div>
+          <div class="stat-value" id="stat-sent">—</div>
+          <div class="stat-desc">words per sentence</div>
+        </div>
+        <div class="stat-card cyan">
+          <div class="stat-emoji">😊</div>
+          <div class="stat-label">Emoji Usage</div>
+          <div class="stat-value" id="stat-emoji">—</div>
+          <div class="stat-desc" id="stat-emoji-desc">—</div>
+        </div>
+        <div class="stat-card green">
+          <div class="stat-emoji">📝</div>
+          <div class="stat-label">Word Count</div>
+          <div class="stat-value" id="stat-words">—</div>
+          <div class="stat-desc">total words analyzed</div>
+        </div>
+      </div>
+
+      <!-- Tone Meter -->
+      <div class="tone-meter card" style="margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <strong style="font-family:'Space Grotesk',sans-serif">Tone Spectrum</strong>
+          <span id="tone-badge" class="tag">—</span>
+        </div>
+        <div class="tone-track">
+          <div class="tone-cursor" id="toneCursor" style="left:50%"></div>
+        </div>
+        <div class="tone-labels">
+          <span>😎 Casual</span>
+          <span>Balanced</span>
+          <span>🎩 Formal</span>
+        </div>
+      </div>
+
+      <!-- Progress bars -->
+      <div class="card" style="margin-bottom:20px">
+        <strong style="font-family:'Space Grotesk',sans-serif;display:block;margin-bottom:20px">Style Metrics</strong>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span class="progress-label">✍️ Formality Score</span>
+            <span class="progress-value" id="pv-formality">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar" id="pb-formality"></div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span class="progress-label">😊 Emoji Density</span>
+            <span class="progress-value" id="pv-emoji">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar cyan" id="pb-emoji"></div>
+          </div>
+        </div>
+        <div class="progress-wrap">
+          <div class="progress-header">
+            <span class="progress-label">⚡ Sentence Complexity</span>
+            <span class="progress-value" id="pv-complexity">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar purple" id="pb-complexity"></div>
+          </div>
+        </div>
+        <div class="progress-wrap" style="margin-bottom:0">
+          <div class="progress-header">
+            <span class="progress-label">🔤 Vocabulary Richness</span>
+            <span class="progress-value" id="pv-vocab">0%</span>
+          </div>
+          <div class="progress-track">
+            <div class="progress-bar green" id="pb-vocab"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Keywords -->
+      <div class="card" style="margin-bottom:20px">
+        <strong style="font-family:'Space Grotesk',sans-serif;display:block;margin-bottom:16px">🔑 Brand
+          Keywords</strong>
+        <div class="tags-row" id="keyword-tags">
+          <span class="tag shimmer" style="width:80px;height:28px"></span>
+          <span class="tag shimmer" style="width:60px;height:28px"></span>
+          <span class="tag shimmer" style="width:100px;height:28px"></span>
+        </div>
+      </div>
+
+      <!-- Summary Card -->
+      <div class="summary-card">
+        <h3>🧬 Brand Style Summary</h3>
+        <p id="summaryText">Analyze your content to see your brand style summary…</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 3 — CONTENT GENERATOR
+  ══════════════════════════════════════════ -->
+  <div class="container" id="generator">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">✨</div>
+        <div>
+          <div class="section-title">Content Generator</div>
+          <div class="section-sub">Generate content that precisely matches your brand DNA</div>
+        </div>
+      </div>
+
+      <div class="generator-grid">
+        <!-- Controls -->
+        <div class="card">
+          <div class="form-group">
+            <label for="genTopic">Topic / Subject</label>
+            <input type="text" id="genTopic" placeholder="e.g. Product launch, tips for growth…" />
+          </div>
+
+          <div class="form-group">
+            <label for="genPlatform">Platform</label>
+            <select id="genPlatform">
+              <option value="linkedin">💼 LinkedIn</option>
+              <option value="instagram">📸 Instagram</option>
+              <option value="email">📧 Email Newsletter</option>
+              <option value="twitter">🐦 Twitter / X</option>
+              <option value="blog">📝 Blog Post</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label>Tone Override</label>
+            <input type="range" id="genTone" min="0" max="100" value="50" />
+            <div class="slider-labels">
+              <span>😎 Casual</span>
+              <span>🎩 Formal</span>
+            </div>
+          </div>
+
+          <button class="btn btn-primary" style="width:100%;justify-content:center" onclick="generateContent()">
+            ✨ Generate Content
+          </button>
+
+          <div id="gen-lock-notice" style="margin-top:12px;font-size:0.8rem;color:var(--text-muted);display:none">
+            ⚠️ Analyze your brand first for Brand-Matched output
+          </div>
+        </div>
+
+        <!-- Output -->
+        <div>
+          <div id="gen-placeholder" class="placeholder-state">
+            <div class="p-icon">✨</div>
+            <div class="p-text">Fill in the form and click<br /><strong>Generate Content</strong> to see a comparison
+            </div>
+          </div>
+          <div id="compare-output" style="display:none">
+            <div class="compare-grid">
+              <div class="compare-card">
+                <button class="copy-btn" onclick="copyText('normal-content')">Copy</button>
+                <div class="compare-label normal">🤖 Standard AI Content</div>
+                <div class="compare-content" id="normal-content"></div>
+              </div>
+              <div class="compare-card brand">
+                <button class="copy-btn" onclick="copyText('brand-content')">Copy</button>
+                <div class="compare-label branded">🧬 Brand-Matched Content</div>
+                <div class="compare-content" id="brand-content"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- ══════════════════════════════════════════
+       SECTION 4 — CONSISTENCY CHECKER
+  ══════════════════════════════════════════ -->
+  <div class="container" id="checker">
+    <div class="section">
+      <div class="section-header">
+        <div class="section-icon">🚨</div>
+        <div>
+          <div class="section-title">Consistency Checker</div>
+          <div class="section-sub">Check how well new content matches your brand DNA</div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:24px">
+        <div class="form-group">
+          <label for="checkerInput">Paste Content to Check</label>
+          <textarea id="checkerInput" rows="6"
+            placeholder="Paste any piece of content here — social post, email, blog excerpt — and we'll score how well it matches your brand's DNA profile…"></textarea>
+        </div>
+        <div class="btn-group">
+          <button class="btn btn-primary" onclick="checkConsistency()">
+            🔍 Check Brand Fit
+          </button>
+          <button class="btn btn-outline" onclick="clearChecker()">
+            🗑️ Clear
+          </button>
+        </div>
+      </div>
+
+      <!-- Results -->
+      <div id="checker-placeholder" class="placeholder-state">
+        <div class="p-icon">🚨</div>
+        <div class="p-text">Paste content above and click<br /><strong>Check Brand Fit</strong> to see your score</div>
+      </div>
+
+      <div id="checker-results" style="display:none">
+        <!-- Score ring -->
+        <div class="score-ring-wrap">
+          <div class="score-ring">
+            <svg viewBox="0 0 140 140">
+              <defs>
+                <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#6382ff" />
+                  <stop offset="100%" stop-color="#a855f7" />
+                </linearGradient>
+              </defs>
+              <circle class="score-bg" cx="70" cy="70" r="57" />
+              <circle class="score-fg" id="scoreCircle" cx="70" cy="70" r="57" />
+            </svg>
+            <div class="score-text">
+              <div class="score-num" id="scoreNum">0</div>
+              <div class="score-pct">Brand Match</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Metric badges -->
+        <div class="checker-details" id="checker-detail-cards"></div>
+
+        <!-- Suggestions -->
+        <div id="suggestion-container">
+          <strong style="font-family:'Space Grotesk',sans-serif;display:block;margin:24px 0 12px">💡
+            Suggestions</strong>
+          <div class="suggestion-list" id="suggestion-list"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ─── Footer ─── -->
+  <footer>
+    <div class="container">
+      <p>Built with ❤️ by <span>Team BrainStormers</span> · <span>Content DNA Engine</span> — Decode. Generate. Stay
+        On-Brand.</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+  <script>
+    /* ── DNA Canvas Animation ── */
+    (function () {
+      const canvas = document.getElementById('dnaCanvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let W, H, raf;
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        W = canvas.width = rect.width || 480;
+        H = canvas.height = rect.height || 480;
+      }
+
+      function draw(t) {
+        ctx.clearRect(0, 0, W, H);
+        const cx = W / 2;
+        const nodes = 18;
+        const spacing = H / (nodes + 1);
+        const amp = Math.min(W * 0.22, 80);
+        const speed = t * 0.00045;
+
+        for (let i = 0; i <= nodes; i++) {
+          const y = spacing * (i + 0.5);
+          const phase = (i / nodes) * Math.PI * 2.5 + speed * 3;
+          const x1 = cx + Math.sin(phase) * amp;
+          const x2 = cx - Math.sin(phase) * amp;
+          const alpha = 0.5 + 0.5 * Math.sin(phase + t * 0.001);
+
+          // Left strand bead
+          const g1 = ctx.createRadialGradient(x1, y, 1, x1, y, 8);
+          g1.addColorStop(0, `rgba(99,130,255,${alpha})`);
+          g1.addColorStop(1, 'rgba(99,130,255,0)');
+          ctx.beginPath(); ctx.arc(x1, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = g1; ctx.fill();
+
+          // Right strand bead
+          const g2 = ctx.createRadialGradient(x2, y, 1, x2, y, 8);
+          g2.addColorStop(0, `rgba(168,85,247,${alpha})`);
+          g2.addColorStop(1, 'rgba(168,85,247,0)');
+          ctx.beginPath(); ctx.arc(x2, y, 7, 0, Math.PI * 2);
+          ctx.fillStyle = g2; ctx.fill();
+
+          // Rung connecting the two beads
+          if (i < nodes) {
+            const nextY = spacing * (i + 1.5);
+            const nextPhase = ((i + 1) / nodes) * Math.PI * 2.5 + speed * 3;
+            const nx1 = cx + Math.sin(nextPhase) * amp;
+            const nx2 = cx - Math.sin(nextPhase) * amp;
+
+            // Left spine
+            ctx.beginPath();
+            ctx.moveTo(x1, y); ctx.lineTo(nx1, nextY);
+            ctx.strokeStyle = `rgba(99,130,255,0.3)`;
+            ctx.lineWidth = 2; ctx.stroke();
+
+            // Right spine
+            ctx.beginPath();
+            ctx.moveTo(x2, y); ctx.lineTo(nx2, nextY);
+            ctx.strokeStyle = `rgba(168,85,247,0.3)`;
+            ctx.lineWidth = 2; ctx.stroke();
+
+            // Rung
+            ctx.beginPath();
+            ctx.moveTo(x1, y); ctx.lineTo(x2, y);
+            const rungAlpha = 0.15 + 0.15 * Math.sin(phase * 2);
+            ctx.strokeStyle = `rgba(200,180,255,${rungAlpha})`;
+            ctx.lineWidth = 1.5; ctx.stroke();
+          }
+        }
+        raf = requestAnimationFrame(draw);
+      }
+
+      resize();
+      new ResizeObserver(resize).observe(canvas.parentElement);
+      raf = requestAnimationFrame(draw);
+
+      /* ── Sticky header show/hide ── */
+      const sticky = document.getElementById('stickyHeader');
+      const hero = document.getElementById('hero');
+      function onScroll() {
+        if (!hero || !sticky) return;
+        const heroH = hero.offsetHeight;
+        if (window.scrollY > heroH - 80) {
+          sticky.classList.add('visible');
+        } else {
+          sticky.classList.remove('visible');
+        }
+      }
+      window.addEventListener('scroll', onScroll, { passive: true });
+    })();
+  </script>
+</body>
+
+</html>
